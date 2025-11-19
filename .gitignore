@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtualenvs
+.venv/
+.env
+
+# Django
+db.sqlite3
+/static/
+media/
+
+# Aider internal files
+.aider.tags.cache.v4
+**/.aider.chat.history.md
+**/.aider.input.history
+**/.aider.model.metadata.json
+
+# PyCharm
+.idea/

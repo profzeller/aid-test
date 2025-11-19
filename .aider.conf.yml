@@ -1,0 +1,4 @@
+model: deepseek-coder:6.7b
+use_git: true
+auto_commit: true
+edit_format: diff
