@@ -1,4 +1,65 @@
-model: deepseek-coder:6.7b
-use_git: true
-auto_commit: true
-edit_format: diff
+# .aider.conf.yml
+# Optimized for: Django app development + DeepSeek via Ollama
+
+# Main model served by Ollama on your P16
+model: ollama_chat/deepseek-coder:6.7b
+
+# --- Git & commits --------------------------------------------------------
+
+# Use git for everything (diffs, patches, safety net)
+git: true
+
+# Automatically commit after each accepted change
+auto-commits: true
+
+# Also commit when the repo is dirty at startup (so Aider has a clean base)
+dirty-commits: true
+
+# Respect .gitignore and avoid touching ignored files
+gitignore: true
+add-gitignore-files: true
+
+# --- Diff / editing behavior ---------------------------------------------
+
+# Unified diff format plays nicely with git and human review
+edit-format: udiff
+
+# Always show diffs before applying (even with auto-commits enabled)
+show-diffs: true
+
+# --- Output / UX ---------------------------------------------------------
+
+# Pretty, streamed output in the terminal
+pretty: true
+stream: true
+
+# Restore previous chat history when you reopen Aider in this repo
+restore-chat-history: true
+
+# Keep prompts & responses reasonably sized for an LLM of this class
+max-chat-history-tokens: 4096
+
+# --- Repo map / context --------------------------------------------------
+
+# Build a repo map so Aider understands your project layout
+map-tokens: 4096        # how much of the repo-map to include in prompts
+map-refresh: auto       # refresh map when files change
+
+# --- Linting & tests (Django-friendly defaults) --------------------------
+
+# You can turn these on later once things stabilize
+lint: false
+auto-lint: false
+
+# For Django projects, this is a good default test command
+test-cmd: "python manage.py test"
+auto-test: false        # run manually with /test when you’re ready
+
+# --- Languages / misc ----------------------------------------------------
+
+# You can change these if you ever want non-English output/commits
+chat-language: en
+commit-language: en
+
+# Don’t nag constantly about updates; you can still run `aider --upgrade`
+check-update: true
